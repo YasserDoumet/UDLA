@@ -1,6 +1,6 @@
 // Sistema de produccion - Fabrica de componentes electronicos
 // Programacion I - Actividad evaluativa RC1
-// Integrantes: [COMPLETAR]
+// Integrantes: Yasser Doumet y Ana Llumiquinga
 
 #include <stdio.h>
 #include <stdlib.h>
