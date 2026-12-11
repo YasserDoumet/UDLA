@@ -417,10 +417,10 @@ void revisarTamano(void)
         filas = w.ws_row;
     }
 #endif
-    if (columnas < ANCHO + 1 || filas < ALTO + 3)
+    if (columnas < ANCHO + 1 || filas < ALTO + 2)
     {
         printf("\033[H\033[0mLa ventana mide %dx%d. Agrandala a por lo menos %dx%d para verlo bien.\n",
-               columnas, filas, ANCHO + 1, ALTO + 3);
+               columnas, filas, ANCHO + 1, ALTO + 2);
         printf("Presiona cualquier tecla para continuar...");
         fflush(stdout);
         esperarTecla();
@@ -1030,15 +1030,16 @@ int menu(void)
         limpiarPantalla();
         escribirTitulo(2);
         escribirCentrado(8, "Un dinosaurio corriendo por la cordillera de los Andes", C_MONTANA);
-        dibujar(DINO_A, 5, 16, 11, C_DINO, 0);
-        dibujar(CACTUS2, 4, 30, 13, C_CACTUS, 0);
-        dibujar(CONDOR_A, 2, 54, 10, C_CONDOR, 0);
-        dibujar(HUEVO, 2, 44, 10, C_HUEVO, 0);
+        // primero el suelo (fila 15) y encima los dibujos, igual que en el juego
         for (int c = 0; c < ANCHO; c++)
         {
             pantalla[15][c] = '_';
-            colorCelda[16][c] = C_SUELO;
+            colorCelda[15][c] = C_SUELO;
         }
+        dibujar(DINO_A, 5, 16, 11, C_DINO, 0);
+        dibujar(CACTUS2, 4, 30, 12, C_CACTUS, 0);
+        dibujar(CONDOR_A, 2, 54, 10, C_CONDOR, 0);
+        dibujar(HUEVO, 2, 44, 10, C_HUEVO, 0);
         escribirCentrado(18, "1. Jugar      2. Records      3. Como jugar      0. Salir", C_TEXTO);
         char texto[40];
         sprintf(texto, "Record actual: %d", mejorRecord());

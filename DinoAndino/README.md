@@ -42,7 +42,7 @@ gcc -std=c11 -Wall dino.c -o dino.exe
 dino.exe
 ```
 
-La ventana de la terminal debe medir por lo menos **79 columnas x 25 filas**; si es más pequeña, el juego avisa al iniciar.
+La ventana de la terminal debe medir por lo menos **79 columnas x 24 filas (el tamaño normal de la Terminal ya sirve)**; si es más pequeña, el juego avisa al iniciar.
 
 ## Cómo está hecho (para la exposición)
 
